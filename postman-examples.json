@@ -1,0 +1,115 @@
+{
+  "info": {
+    "name": "Inventory Management API - SHIVAM (2501660042)",
+    "description": "Complete Postman Collection for Lab 3 Inventory and Data Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/health"
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Gel Pen Pack of 15\",\n  \"sku\": \"STNY-PN-713\",\n  \"category\": \"Stationery\",\n  \"price\": 120,\n  \"quantity\": 48,\n  \"reorderLevel\": 20,\n  \"supplier\": \"Cello Pens\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/products",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "products"]
+        }
+      }
+    },
+    {
+      "name": "Get All Products",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products"
+      }
+    },
+    {
+      "name": "Filter, Search, Sort & Paginate Products",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products?category=Stationery&search=pen&minPrice=50&maxPrice=500&sort=-price&page=1&limit=5"
+      }
+    },
+    {
+      "name": "Get Single Product By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products/PRODUCT_ID"
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 140,\n  \"quantity\": 60\n}"
+        },
+        "url": "http://localhost:5000/api/products/PRODUCT_ID"
+      }
+    },
+    {
+      "name": "Adjust Stock (+10 / -5)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"change\": 10\n}"
+        },
+        "url": "http://localhost:5000/api/products/PRODUCT_ID/stock"
+      }
+    },
+    {
+      "name": "Low Stock Report",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products/low-stock"
+      }
+    },
+    {
+      "name": "Category Summary Aggregation",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:5000/api/products/summary"
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:5000/api/products/PRODUCT_ID"
+      }
+    }
+  ]
+}

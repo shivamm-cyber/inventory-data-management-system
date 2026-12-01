@@ -1,0 +1,26 @@
+{
+  "name": "inventory-data-management-system",
+  "version": "1.0.0",
+  "description": "Web Dev Assignment 3 - Inventory and Data Management System REST API using Node.js, Express, and MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node src/seed/seedProducts.js",
+    "test": "node test/api.test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "inventory-management",
+    "rest-api"
+  ],
+  "author": "SHIVAM (Roll No: 2501660042)",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}
